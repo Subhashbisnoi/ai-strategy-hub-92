@@ -47,7 +47,7 @@ const AppLayout = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
       {!hideChrome && <Footer />}
-      <Chatbot />
+      {pathname === "/demo" && <Chatbot />}
     </>
   );
 };

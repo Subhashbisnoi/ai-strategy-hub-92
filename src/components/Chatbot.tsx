@@ -98,7 +98,7 @@ const Chatbot = () => {
           style={{ height: "560px" }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white">
+          <div className="flex items-center justify-between px-5 py-4 bg-ink text-white">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white/15 backdrop-blur flex items-center justify-center">
                 <Bot className="h-5 w-5" />
@@ -106,7 +106,7 @@ const Chatbot = () => {
               <div>
                 <p className="text-sm font-semibold flex items-center gap-1.5">
                   FinAI Assistant
-                  <Sparkles className="h-3 w-3 text-yellow-300" />
+                  <Sparkles className="h-3 w-3 text-saffron" />
                 </p>
                 <p className="text-[10px] text-white/70">Connected to your CRM data</p>
               </div>
@@ -120,21 +120,21 @@ const Chatbot = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50/50">
+          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-mist/60">
             {messages.map((msg, i) => (
               <div
                 key={i}
                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center mr-2 mt-1 shrink-0">
-                    <Bot className="h-3.5 w-3.5 text-indigo-600" />
+                  <div className="w-6 h-6 rounded-full bg-mist flex items-center justify-center mr-2 mt-1 shrink-0">
+                    <Bot className="h-3.5 w-3.5 text-plum" />
                   </div>
                 )}
                 <div
                   className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-gradient-to-r from-indigo-500 to-violet-500 text-white rounded-br-md"
+                      ? "bg-plum text-white rounded-br-md"
                       : "bg-white border border-border/50 text-foreground shadow-sm rounded-bl-md"
                   }`}
                 >
@@ -150,7 +150,7 @@ const Chatbot = () => {
                   <button
                     key={prompt}
                     onClick={() => sendMessage(prompt)}
-                    className="px-3 py-1.5 text-[11px] rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors"
+                    className="px-3 py-1.5 text-[11px] rounded-full border border-line bg-white text-plum hover:bg-mist transition-colors"
                   >
                     {prompt}
                   </button>
@@ -160,14 +160,14 @@ const Chatbot = () => {
 
             {loading && (
               <div className="flex justify-start">
-                <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center mr-2 mt-1 shrink-0">
-                  <Bot className="h-3.5 w-3.5 text-indigo-600" />
+                <div className="w-6 h-6 rounded-full bg-mist flex items-center justify-center mr-2 mt-1 shrink-0">
+                  <Bot className="h-3.5 w-3.5 text-plum" />
                 </div>
                 <div className="bg-white border border-border/50 px-4 py-3 rounded-2xl rounded-bl-md shadow-sm">
                   <div className="flex gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-indigo-400/50 animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <span className="w-2 h-2 rounded-full bg-indigo-400/50 animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <span className="w-2 h-2 rounded-full bg-indigo-400/50 animate-bounce" style={{ animationDelay: "300ms" }} />
+                    <span className="w-2 h-2 rounded-full bg-plum/50 animate-bounce" style={{ animationDelay: "0ms" }} />
+                    <span className="w-2 h-2 rounded-full bg-plum/50 animate-bounce" style={{ animationDelay: "150ms" }} />
+                    <span className="w-2 h-2 rounded-full bg-plum/50 animate-bounce" style={{ animationDelay: "300ms" }} />
                   </div>
                 </div>
               </div>
@@ -185,13 +185,13 @@ const Chatbot = () => {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask about inventory, invoices, health..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-50 border border-border/50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:border-indigo-400/50 transition-all"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-mist/60 border border-border/50 text-sm focus:outline-none focus:ring-2 focus:ring-plum/25 focus:border-plum/50 transition-all"
                 disabled={loading}
               />
               <button
                 onClick={() => sendMessage()}
                 disabled={loading || !input.trim()}
-                className="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 text-white flex items-center justify-center hover:opacity-90 transition-opacity disabled:opacity-40 shrink-0"
+                className="w-10 h-10 rounded-xl bg-ember text-white flex items-center justify-center hover:opacity-90 transition-opacity disabled:opacity-40 shrink-0"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -203,10 +203,10 @@ const Chatbot = () => {
       {/* Floating Button */}
       <button
         onClick={() => setOpen(!open)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-105 ${
+        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full shadow-lg ring-1 ring-white/30 flex items-center justify-center transition-all duration-300 hover:scale-105 ${
           open
-            ? "bg-gray-800 hover:bg-gray-700"
-            : "bg-gradient-to-r from-indigo-500 to-violet-500 hover:shadow-xl hover:shadow-indigo-500/25"
+            ? "bg-ink hover:bg-ink-soft"
+            : "bg-ink hover:bg-ink-soft hover:shadow-xl"
         }`}
       >
         {open ? (

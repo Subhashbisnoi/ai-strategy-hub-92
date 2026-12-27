@@ -1,53 +1,59 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo_v1.png";
 
+// Links with a hash point at landing-page sections; Index.tsx handles the scroll,
+// so they also work when clicked from another page.
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/demo", label: "Demo" },
+  { href: "/#services", label: "Services" },
+  { href: "/#how-we-work", label: "How we work" },
+  { href: "/#founders", label: "Founders" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
+  { href: "/demo", label: "Demo" },
 ];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
+  const { pathname, key } = useLocation();
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setMobileOpen(false), [location.pathname]);
+  useEffect(() => setMobileOpen(false), [key]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 backdrop-blur-xl border-b border-border/50 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-background transition-[border-color,box-shadow] duration-300 ${
+        scrolled ? "border-line shadow-[0_8px_30px_-20px_rgba(42,15,38,0.35)]" : "border-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center">
-          <img src={logo} alt="CollabUp" className="h-16" />
+      <div className="container mx-auto flex h-16 items-center justify-between px-6">
+        <Link to="/" aria-label="CollabUp home" className="flex items-center rounded-sm">
+          <img src={logo} alt="CollabUp" width={724} height={344} className="h-12 w-auto" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               to={link.href}
-              className={`px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                location.pathname === link.href
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`rounded-sm px-3.5 py-2 text-[15px] font-medium underline-offset-[6px] transition-colors hover:text-ember ${
+                pathname === link.href ? "text-ember underline decoration-2" : "text-ink"
               }`}
             >
               {link.label}
@@ -55,40 +61,46 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <Button
-            size="sm"
-            className="h-9 px-5 rounded-lg text-[13px] font-semibold shadow-sm"
-            asChild
-          >
-            <Link to="/contact">Start a project</Link>
-          </Button>
-        </div>
+        <Link
+          to="/contact"
+          className="hidden h-10 items-center rounded-md bg-ink px-5 text-[15px] font-semibold text-white transition-colors hover:bg-ember lg:inline-flex"
+        >
+          Talk to the founders
+        </Link>
 
-        {/* Mobile */}
-        <button className="md:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)}>
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <button
+          type="button"
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center lg:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMobileOpen((v) => !v)}
+        >
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-border/50 px-6 py-4 space-y-1">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-background px-6 pb-6 pt-2 lg:hidden">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               to={link.href}
-              className={`block py-2.5 text-[15px] font-medium ${
-                location.pathname === link.href ? "text-primary" : "text-muted-foreground"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`block border-b border-line py-3.5 text-xl font-semibold tracking-tight ${
+                pathname === link.href ? "text-ember" : "text-ink"
               }`}
             >
               {link.label}
             </Link>
           ))}
-          <Button className="w-full mt-3 rounded-lg" asChild>
-            <Link to="/contact">Start a project</Link>
-          </Button>
-        </div>
+          <Link
+            to="/contact"
+            className="mt-5 flex h-12 items-center justify-center rounded-md bg-ember text-base font-semibold text-white"
+          >
+            Talk to the founders
+          </Link>
+        </nav>
       )}
     </header>
   );

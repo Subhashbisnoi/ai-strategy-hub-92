@@ -19,10 +19,17 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Space Grotesk"', "sans-serif"],
-        body: ['"DM Sans"', "sans-serif"],
+        sans: ['"Schibsted Grotesk"', "system-ui", "sans-serif"],
+        heading: ['"Schibsted Grotesk"', "system-ui", "sans-serif"],
+        body: ['"Schibsted Grotesk"', "system-ui", "sans-serif"],
       },
       colors: {
+        ink: { DEFAULT: "#2A0F26", soft: "#43203D", muted: "#CBB8C6" },
+        plum: "#6E1A48",
+        ember: { DEFAULT: "#C7300F", deep: "#A92A0D", bright: "#FF7A57" },
+        saffron: "#F2AE2E",
+        mist: "#F5F0F3",
+        line: "#E4DAE1",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -66,6 +73,10 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      // `accent` is a pale hover fill, so text in that colour needs a readable value.
+      textColor: {
+        accent: { DEFAULT: "#6E1A48", foreground: "hsl(var(--accent-foreground))" },
       },
       borderRadius: {
         lg: "var(--radius)",

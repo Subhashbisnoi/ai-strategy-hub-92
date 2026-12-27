@@ -1,86 +1,78 @@
 import { Linkedin } from "lucide-react";
-import { Link } from "react-router-dom";
-import AnimatedSection from "@/components/AnimatedSection";
+import Crop from "./Crop";
+import Reveal from "./Reveal";
+import expo from "@/assets/site/founders-expo.webp";
+
+const founders = [
+  {
+    name: "Subhash Bishnoi",
+    role: "Co-founder, AI Engineering",
+    bio: "Subhash leads the build. He built AI supply chain systems at 1Buy.AI, automated enterprise document workflows at TNQ Tech and created CogniScale, a conversational AI platform for enterprises.",
+    bring: "production machine learning, retrieval, language models and conversational AI",
+    linkedin: "https://linkedin.com/in/subhash-bishnoi-a068a42b1",
+  },
+  {
+    name: "Rishit Rastogi",
+    role: "Co-founder, AI Strategy and Operations",
+    bio: "Rishit leads strategy and operations. He worked in financial crime analytics at HSBC and built agentic AI systems at M2P Fintech.",
+    bring: "AI strategy, agent design, financial crime AI and graph data",
+    linkedin: "https://linkedin.com/in/rishit-rastogi-1aa545208",
+  },
+];
+
+const Bio = ({ f }: { f: (typeof founders)[number] }) => (
+  <>
+    <h3 className="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">{f.name}</h3>
+    <p className="mt-2 text-[17px] font-semibold text-ember">{f.role}</p>
+    <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">{f.bio}</p>
+    <p className="mt-6 border-t border-ink/20 pt-5 text-[15px] leading-relaxed">
+      <span className="font-semibold">Brings </span>
+      {f.bring}.
+    </p>
+    <a
+      href={f.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${f.name} on LinkedIn`}
+      className="mt-5 inline-flex items-center gap-2 py-1 text-[15px] font-semibold underline decoration-ember decoration-2 underline-offset-[6px] transition-colors hover:text-ember"
+    >
+      <Linkedin className="h-4 w-4" aria-hidden="true" />
+      LinkedIn
+    </a>
+  </>
+);
 
 const FoundersSection = () => (
-  <section className="py-20 md:py-28 bg-stripe-gradient">
+  <section id="founders" className="bg-mist py-24 md:py-36">
     <div className="container mx-auto px-6">
-      <AnimatedSection>
-        <p className="text-xs font-semibold text-primary uppercase tracking-[0.15em] mb-3">
-          Our team
-        </p>
-        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.1] mb-4 max-w-xl">
-          Built by engineers who've{" "}
-          <span className="text-muted-foreground">shipped AI at scale.</span>
+      <Reveal>
+        <h2 className="text-center text-[clamp(2.05rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+          <span className="block">You hire the two of us. </span>
+          <span className="block">You get the two of us.</span>
         </h2>
-        <p className="text-muted-foreground max-w-lg mb-12">
-          We've built production AI across supply chain, fintech, and enterprise — not in labs, but in live systems handling real data and real decisions.
-        </p>
-      </AnimatedSection>
-
-      <div className="grid md:grid-cols-2 gap-5 max-w-4xl">
-        <AnimatedSection>
-          <div className="rounded-2xl border border-border/60 bg-white p-7 hover:shadow-md transition-shadow duration-300 h-full">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary/20">
-                SB
-              </div>
-              <div>
-                <h3 className="font-bold text-lg tracking-tight">Subhash Bishnoi</h3>
-                <p className="text-sm text-muted-foreground">Co-Founder · AI Engineering</p>
-              </div>
-            </div>
-            <p className="text-[13px] text-muted-foreground leading-relaxed mb-4">
-              Leads engineering at CollabUp. Worked for <strong className="text-foreground">1buy.ai</strong> — fastest-growing startup in its segment — saving $2M+ in procurement costs. Automated complex workflows at <strong className="text-foreground">TNQ Tech</strong>, cutting processing time by 60%. Built <strong className="text-foreground">CogniScale</strong>, an enterprise conversational AI platform. <strong className="text-foreground">IEEE Hacksagon 2025 Winner</strong>.
-            </p>
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {["Production ML", "RAG & LLMs", "NLP", "Conversational AI", "LangChain"].map((t) => (
-                <span key={t} className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-secondary text-muted-foreground">
-                  {t}
-                </span>
-              ))}
-            </div>
-            <a href="#" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors">
-              <Linkedin className="h-3.5 w-3.5" /> LinkedIn
-            </a>
-          </div>
-        </AnimatedSection>
-
-        <AnimatedSection delay={0.15}>
-          <div className="rounded-2xl border border-border/60 bg-white p-7 hover:shadow-md transition-shadow duration-300 h-full">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/20">
-                RR
-              </div>
-              <div>
-                <h3 className="font-bold text-lg tracking-tight">Rishit Rastogi</h3>
-                <p className="text-sm text-muted-foreground">Co-Founder · AI Strategy & Ops</p>
-              </div>
-            </div>
-            <p className="text-[13px] text-muted-foreground leading-relaxed mb-4">
-              Drives strategy and applied AI at CollabUp. Worked for <strong className="text-foreground">HSBC</strong> — one of the world's largest banks — in financial crime analytics. Built agentic AI ecosystems at <strong className="text-foreground">M2P Fintech</strong>, a leading fintech firm. <strong className="text-foreground">IEEE Hacksagon 2025 Winner</strong> and <strong className="text-foreground">BuildShip Agentic AI Hackathon</strong> winner.
-            </p>
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {["Agentic AI", "Financial Crime AI", "Fintech AI", "CrewAI", "LangGraph"].map((t) => (
-                <span key={t} className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-secondary text-muted-foreground">
-                  {t}
-                </span>
-              ))}
-            </div>
-            <a href="#" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors">
-              <Linkedin className="h-3.5 w-3.5" /> LinkedIn
-            </a>
-          </div>
-        </AnimatedSection>
+      </Reveal>
+      <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="md:col-span-2 lg:order-2 lg:col-span-6">
+          <figure>
+            <Crop
+              src={expo}
+              alt="Subhash Bishnoi, left, and Rishit Rastogi, right, in suits with a humanoid robot between them at a technology expo"
+              size={[963, 1280]}
+              region={[30, 200, 800, 600]}
+              className="duo rounded-lg"
+            />
+            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+              Subhash, left, and Rishit on the expo floor, with a robot for company
+            </figcaption>
+          </figure>
+        </Reveal>
+        <Reveal className="lg:order-1 lg:col-span-3" delay={0.08}>
+          <Bio f={founders[0]} />
+        </Reveal>
+        <Reveal className="lg:order-3 lg:col-span-3" delay={0.16}>
+          <Bio f={founders[1]} />
+        </Reveal>
       </div>
-
-      <AnimatedSection>
-        <div className="mt-8">
-          <Link to="/about" className="text-sm font-medium text-primary hover:underline">
-            Read the full story →
-          </Link>
-        </div>
-      </AnimatedSection>
     </div>
   </section>
 );

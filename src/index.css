@@ -1,39 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* CollabUp: aubergine ink, vermilion accent, near-white ground.
+     Brand fields (ink, plum, ember, saffron, mist, line) live in tailwind.config.ts. */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    --background: 300 33% 99%;
+    --foreground: 309 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card-foreground: 309 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
-    --primary: 252 56% 57%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 252 56% 57%;
-    --radius: 0.75rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 252 56% 57%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 252 56% 57%;
+    --popover-foreground: 309 47% 11%;
+    --primary: 11 86% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 324 20% 95%;
+    --secondary-foreground: 309 47% 11%;
+    --muted: 324 20% 95%;
+    --muted-foreground: 317 9% 38%;
+    --accent: 324 20% 95%;
+    --accent-foreground: 309 47% 11%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 318 16% 87%;
+    --input: 318 16% 87%;
+    --ring: 11 86% 42%;
+    --radius: 0.375rem;
+    --sidebar-background: 324 20% 97%;
+    --sidebar-foreground: 317 9% 30%;
+    --sidebar-primary: 11 86% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 324 20% 94%;
+    --sidebar-accent-foreground: 309 47% 11%;
+    --sidebar-border: 318 16% 87%;
+    --sidebar-ring: 11 86% 42%;
   }
 
   * {
@@ -42,33 +42,42 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background: #f2ae2e;
+    color: #2a0f26;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.03em;
   }
 }
 
 @layer utilities {
+  /* Names below are used by the interior pages; restyled to the current palette. */
   .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #635bff 0%, #a259ff 50%, #f24e1e 100%);
+    color: hsl(var(--primary));
   }
 
   .glow {
-    box-shadow: 0 0 24px rgba(99, 91, 255, 0.25), 0 0 64px rgba(99, 91, 255, 0.1);
+    box-shadow: 0 20px 40px -20px rgba(42, 15, 38, 0.25);
   }
 
   .glow-sm {
-    box-shadow: 0 0 12px rgba(99, 91, 255, 0.12);
-  }
-
-  .glass {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 10px 24px -14px rgba(42, 15, 38, 0.2);
   }
 
   .card-hover {
@@ -77,69 +86,55 @@
 
   .card-hover:hover {
     transform: translateY(-2px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    box-shadow: 0 20px 40px -16px rgba(42, 15, 38, 0.18);
   }
 
-  /* Stripe-style gradient backgrounds */
   .bg-stripe-gradient {
-    background: linear-gradient(180deg, #f6f9fc 0%, #ffffff 100%);
+    background: #f5f0f3;
   }
 
   .bg-stripe-blue {
-    background: linear-gradient(135deg, #0a2540 0%, #1d3557 100%);
+    background: #2a0f26;
   }
 
-  .bg-warm-gradient {
-    background: linear-gradient(180deg, #fff 0%, #faf5ff 50%, #fff 100%);
+  /* Left padding for full-bleed panels whose text lines up with .container. */
+  .pl-grid {
+    padding-left: max(1.5rem, calc((100vw - 1400px) / 2 + 1.5rem));
   }
 
-  /* Animated gradient mesh */
-  @keyframes gradient-shift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+  /* Photo grades. "warm" mutes blue glass with little effect on skin tones (filter defined
+     in Index.tsx); "duo" maps a photo to aubergine and blush so event backdrops
+     stop competing with the page. */
+  .grade-warm {
+    filter: url(#mute-blue);
   }
 
-  .hero-gradient {
-    background: linear-gradient(-45deg, #635bff, #a259ff, #00d4ff, #635bff);
-    background-size: 400% 400%;
-    animation: gradient-shift 15s ease infinite;
+  .duo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
   }
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    33% { transform: translateY(-10px) rotate(1deg); }
-    66% { transform: translateY(-5px) rotate(-1deg); }
+  .duo > img {
+    filter: grayscale(1) brightness(0.88) contrast(1.22);
   }
 
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-float-slow {
-    animation: float 10s ease-in-out infinite;
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .animate-marquee {
-    animation: marquee 30s linear infinite;
-  }
-
-  @keyframes pulse-ring {
-    0% { transform: scale(1); opacity: 0.5; }
-    100% { transform: scale(1.6); opacity: 0; }
-  }
-
-  .pulse-ring::before {
-    content: '';
+  .duo::before,
+  .duo::after {
+    content: "";
     position: absolute;
-    inset: -4px;
-    border-radius: inherit;
-    border: 2px solid currentColor;
-    animation: pulse-ring 2s ease-out infinite;
-    opacity: 0.3;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .duo::before {
+    background: #fcecee;
+    mix-blend-mode: multiply;
+  }
+
+  .duo::after {
+    background: #34122f;
+    mix-blend-mode: screen;
   }
 }

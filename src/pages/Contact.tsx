@@ -64,7 +64,7 @@ const Contact = () => {
               </p>
 
               <div className="space-y-5">
-                <a href="mailto:hello@nexusai.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <a href="mailto:collabup4@gmail.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors">
                   <div className="w-9 h-9 rounded-lg bg-white border border-border/60 flex items-center justify-center">
                     <Mail className="h-4 w-4" />
                   </div>

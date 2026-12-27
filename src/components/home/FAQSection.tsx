@@ -1,71 +1,66 @@
-import { Plus, Minus } from "lucide-react";
-import AnimatedSection from "@/components/AnimatedSection";
-import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Reveal from "./Reveal";
 
 const faqs = [
-  { q: "How much does it cost?", a: "Strategy from $5K, development $10K-$50K depending on scope. Every project includes ROI projections upfront — most clients see 300-500% return within the first year." },
-  { q: "How fast can you deliver?", a: "Initial results in 2-4 weeks. Full solutions in 4-8 weeks. We work in agile sprints — you see working software from week one." },
-  { q: "Do we need a technical team?", a: "No. We handle architecture, development, deployment, and monitoring. We also train your team to own the solution long-term." },
-  { q: "What industries do you work with?", a: "Fintech, e-commerce, enterprise SaaS, manufacturing, and more. Our approach is industry-agnostic — we optimize for your specific workflows." },
-  { q: "What happens after launch?", a: "Ongoing optimization and support. AI systems improve over time. We monitor, adjust, and help you scale successful implementations." },
-  { q: "Can you integrate with our existing stack?", a: "Yes. CRMs, ERPs, databases, APIs, legacy systems. Integration planning is part of our discovery." },
+  {
+    q: "Who will do the work?",
+    a: "Subhash and Rishit lead every engagement themselves. Subhash runs engineering and Rishit runs strategy and operations. If a project needs more people, we tell you who they are and what they will do.",
+  },
+  {
+    q: "Do we need a technical team of our own?",
+    a: "No. We can handle architecture, build, deployment and monitoring. If you have a team, we work inside it and hand over as we go.",
+  },
+  {
+    q: "Will this work with the systems we already have?",
+    a: "Usually, yes. We connect to CRMs, ERPs, databases, APIs and older internal systems. We check access and data quality during Diagnose, so any blocker shows up before you commit to a build.",
+  },
+  {
+    q: "How do you handle sensitive data?",
+    a: "We agree hosting, access and retention with your security team before any build starts. Agents get only the permissions they need, and a person approves the actions you decide are sensitive.",
+  },
+  {
+    q: "What are GEO and AEO?",
+    a: "Generative engine optimisation and answer engine optimisation. Both mean improving how AI tools such as ChatGPT, Gemini, Perplexity and Google AI answers describe and cite your company. No one can guarantee a citation. We can measure where you stand and fix what holds you back.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "We stay on to monitor quality, cost and usage, or we train your team to do it. You decide which before we launch.",
+  },
 ];
 
-const FAQSection = () => {
-  const [open, setOpen] = useState<number | null>(null);
-
-  return (
-    <section className="py-24 md:py-32 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-5 gap-12">
-          <AnimatedSection className="lg:col-span-2">
-            <p className="text-xs font-semibold text-primary uppercase tracking-[0.15em] mb-3">
-              FAQ
-            </p>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.1] mb-4">
-              Questions{" "}
-              <span className="text-muted-foreground">we get asked a lot.</span>
-            </h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Can't find what you're looking for?{" "}
-              <a href="/contact" className="text-primary font-medium hover:underline">
-                Reach out to us.
-              </a>
-            </p>
-          </AnimatedSection>
-
-          <div className="lg:col-span-3">
-            <div className="divide-y divide-border">
-              {faqs.map((faq, i) => (
-                <AnimatedSection key={i} delay={i * 0.05}>
-                  <button
-                    className="w-full flex items-start justify-between gap-4 py-5 text-left group"
-                    onClick={() => setOpen(open === i ? null : i)}
-                  >
-                    <span className={`text-[15px] font-medium tracking-tight transition-colors ${open === i ? 'text-primary' : 'text-foreground'}`}>
-                      {faq.q}
-                    </span>
-                    <span className="mt-0.5 shrink-0 text-muted-foreground">
-                      {open === i ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                    </span>
-                  </button>
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      open === i ? "max-h-48 pb-5" : "max-h-0"
-                    }`}
-                  >
-                    <p className="text-sm text-muted-foreground leading-relaxed pr-8">
-                      {faq.a}
-                    </p>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+const FAQSection = () => (
+  <section className="bg-mist py-24 md:py-36">
+    <div className="container mx-auto grid gap-10 px-6 lg:grid-cols-12 lg:gap-8">
+      <Reveal className="lg:col-span-4">
+        <h2 className="max-w-[10ch] text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
+          What leaders ask us first
+        </h2>
+        <p className="mt-6 max-w-xs text-lg leading-relaxed text-muted-foreground">
+          Something else on your mind?{" "}
+          <Link
+            to="/contact"
+            className="font-semibold text-ink underline decoration-ember decoration-2 underline-offset-4 hover:text-ember"
+          >
+            Ask us directly
+          </Link>
+          .
+        </p>
+      </Reveal>
+      <Accordion type="single" collapsible defaultValue="faq-0" className="lg:col-span-8">
+        {faqs.map((f, i) => (
+          <AccordionItem key={f.q} value={`faq-${i}`} className="border-b-0 border-t border-ink/20">
+            <AccordionTrigger className="gap-6 py-6 text-left text-xl font-semibold tracking-tight hover:text-ember hover:no-underline md:text-2xl [&>svg]:h-5 [&>svg]:w-5">
+              {f.q}
+            </AccordionTrigger>
+            <AccordionContent className="max-w-2xl pb-8 text-[17px] leading-relaxed text-muted-foreground">
+              {f.a}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
+  </section>
+);
 
 export default FAQSection;
