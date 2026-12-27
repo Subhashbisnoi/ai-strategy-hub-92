@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -11,16 +10,6 @@ import NotFound from "./NotFound";
 const BlogArticle = () => {
   const { slug } = useParams();
   const article = getArticle(slug);
-  const title = article?.title;
-
-  useEffect(() => {
-    if (!title) return;
-    const previous = document.title;
-    document.title = `${title} | CollabUp`;
-    return () => {
-      document.title = previous;
-    };
-  }, [title]);
 
   if (!article) return <NotFound />;
 
@@ -29,7 +18,7 @@ const BlogArticle = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="main">
         <article>
           <header className="pt-16">
             <div className="container mx-auto px-6 pb-12 pt-10 md:pb-16 md:pt-14">
@@ -78,7 +67,7 @@ const BlogArticle = () => {
           </div>
         </article>
 
-        <section className="bg-ember py-20 text-white md:py-28">
+        <section className="bg-ink py-20 text-white md:py-28">
           <div className="container mx-auto grid gap-8 px-6 lg:grid-cols-12 lg:items-end">
             <h2 className="max-w-[16ch] text-[clamp(2.25rem,4.8vw,4.5rem)] font-semibold leading-[1] tracking-[-0.04em] lg:col-span-7">
               Weighing up a project of your own?
@@ -90,7 +79,7 @@ const BlogArticle = () => {
               </p>
               <Link
                 to="/contact"
-                className="group mt-7 inline-flex h-14 items-center gap-3 rounded-md bg-white px-7 text-[17px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="group mt-7 inline-flex h-14 items-center gap-3 rounded-md bg-ember px-7 text-[17px] font-semibold text-white transition-colors hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 Talk to the founders
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -103,7 +92,7 @@ const BlogArticle = () => {
           <div className="container mx-auto px-6">
             <h2 className="text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold tracking-[-0.03em]">Next article</h2>
             <div className="group relative mt-8 grid overflow-hidden rounded-lg bg-mist transition-transform duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ember motion-safe:hover:-translate-y-1 lg:grid-cols-12">
-              <div className="hidden h-[420px] lg:col-span-6 lg:block">
+              <div className="hidden h-[520px] lg:col-span-6 lg:block">
                 <ArticleArt slug={next.slug} />
               </div>
               <div className="flex flex-col justify-between gap-10 p-6 sm:p-9 lg:col-span-6 lg:p-11">

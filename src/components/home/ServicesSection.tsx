@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
+import { SERVICES } from "@/data/services";
 import { AgentFlow, DataLayers, PlatformStack, PodGrowth, SearchAnswer } from "./ServiceVisuals";
 import lounge from "@/assets/site/lounge-black.webp";
 
@@ -101,7 +102,7 @@ const ServiceCard = ({ s }: { s: Service }) => {
       <div className="flex items-start justify-between gap-6">
         <h3 className="text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.03em] md:text-4xl md:leading-[1.08]">
           <Link
-            to="/contact"
+            to={`/contact?service=${SERVICES.find((service) => service.name === s.name)?.slug ?? ""}`}
             aria-label={`${s.name}: talk to us about this service`}
             className="outline-none after:absolute after:inset-0 after:content-['']"
           >

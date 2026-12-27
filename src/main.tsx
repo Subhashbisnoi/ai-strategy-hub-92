@@ -1,10 +1,11 @@
-import { createRoot } from "react-dom/client";
-import { GoogleOAuthProvider } from "@react-oauth/google";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
-  <GoogleOAuthProvider clientId="426227223924-a2sqq0hug114ljvo3iqgidliufrihntf.apps.googleusercontent.com">
-    <App />
-  </GoogleOAuthProvider>
-);
+const root = document.getElementById("root")!;
+const app = <App router={(children) => <BrowserRouter>{children}</BrowserRouter>} />;
+
+// Public pages arrive prerendered. The dev server and the demo portal start empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

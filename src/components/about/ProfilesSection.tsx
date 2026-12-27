@@ -64,7 +64,7 @@ const founders: Founder[] = [
 const Profile = ({ f }: { f: Founder }) => (
   <article className="grid gap-8 lg:row-span-4 lg:grid-rows-subgrid lg:gap-10">
     <Reveal>
-      <Crop src={f.photo} alt={`${f.name} in a dark suit at Global Fintech Fest 2026`} size={[760, 950]} region={[0, 0, 760, 950]} className="rounded-lg lg:max-w-[460px]" />
+      <Crop src={f.photo} alt={`${f.name} in a dark suit at Global Fintech Fest 2026`} size={[640, 800]} region={[0, 0, 640, 800]} className="rounded-lg lg:max-w-[460px]" />
     </Reveal>
     <Reveal>
       <h3 className="text-[2.25rem] font-semibold leading-none tracking-[-0.035em] md:text-5xl">{f.name}</h3>

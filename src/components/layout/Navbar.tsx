@@ -11,7 +11,6 @@ const navLinks = [
   { href: "/#founders", label: "Founders" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/demo", label: "Demo" },
 ];
 
 const Navbar = () => {

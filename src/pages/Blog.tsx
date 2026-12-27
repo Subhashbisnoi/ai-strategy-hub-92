@@ -9,7 +9,7 @@ const Blog = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="main">
         <section className="pb-24 pt-16 md:pb-36">
           <div className="container mx-auto px-6">
             <div className="grid gap-6 py-14 md:py-20 lg:grid-cols-12 lg:items-end lg:gap-8">

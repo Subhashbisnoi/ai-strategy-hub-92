@@ -3,28 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>CollabUp | AI consulting and execution firm</title>
-    <meta
-      name="description"
-      content="CollabUp is an AI consulting and execution firm for mid-market and enterprise leaders. We set the strategy, build the systems and run them alongside your team."
-    />
     <meta name="author" content="CollabUp" />
     <meta name="theme-color" content="#2A0F26" />
-    <meta property="og:site_name" content="CollabUp" />
-    <meta property="og:title" content="We carry your AI agenda into production | CollabUp" />
-    <meta
-      property="og:description"
-      content="An AI consulting and execution firm for mid-market and enterprise leaders. We set the strategy, build the systems and run them alongside your team."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"
-      rel="stylesheet"
-    />
+    <!--head-->
+    <!-- scripts/prerender.mjs fills this in for each page from src/lib/seo.ts. -->
+    <!--/head-->
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

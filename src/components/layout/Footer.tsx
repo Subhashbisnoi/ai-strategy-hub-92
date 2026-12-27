@@ -15,8 +15,8 @@ const company = [
   { label: "Founders", href: "/#founders" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Demo", href: "/demo" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
 ];
 
 const linkClass = "inline-block py-1 text-[15px] text-ink-muted transition-colors hover:text-white";

@@ -46,7 +46,7 @@ export const payback: Article = {
     { type: "h2", text: "A worked example" },
     {
       type: "p",
-      text: "These figures are hypothetical and rounded to keep the arithmetic easy to follow. They do not describe a client. Put your own numbers in their place.",
+      text: "These figures are hypothetical and rounded to keep the arithmetic easy to follow. They do not describe a client. Put your own numbers in their place, or start from [this spreadsheet](https://www.collabup.co.in/tools/ai-payback-model.xlsx), which has the example and the formulas filled in.",
     },
     {
       type: "p",
