@@ -53,7 +53,10 @@ const founders: Founder[] = [
     bio: "He works on AI strategy, agent design and financial crime AI. On your project he owns the business case, the controls and how your teams take the system on.",
     history: [
       { place: "HSBC", did: "Worked in financial crime analytics, where a wrong answer has consequences." },
-      { place: "M2P Fintech", did: "Built agentic AI systems for a fintech company, including work on merchant analytics." },
+      {
+        place: "M2P Fintech",
+        did: "Built agentic AI systems for a fintech company, including work on merchant analytics.",
+      },
       { place: "BuildShip Agentic AI Hackathon", did: "Won this competition for building with AI agents." },
     ],
     ask: "Which use case to back first, where a person must stay in control and how to bring your teams with you.",
@@ -62,27 +65,37 @@ const founders: Founder[] = [
 ];
 
 const Profile = ({ f }: { f: Founder }) => (
-  <article className="grid gap-8 lg:row-span-4 lg:grid-rows-subgrid lg:gap-10">
+  <article className="grid gap-6 lg:row-span-3 lg:grid-rows-subgrid lg:gap-8">
     <Reveal>
-      <Crop src={f.photo} alt={`${f.name} in a dark suit at Global Fintech Fest 2026`} size={[640, 800]} region={[0, 0, 640, 800]} className="rounded-lg lg:max-w-[460px]" />
+      <div className="flex items-end gap-5 md:gap-7">
+        <Crop
+          src={f.photo}
+          alt={`${f.name} in a dark suit at Global Fintech Fest 2026`}
+          size={[640, 800]}
+          region={[60, 20, 520, 640]}
+          className="w-32 shrink-0 rounded-lg md:w-56"
+        />
+        <div>
+          <h3 className="text-[1.75rem] font-semibold leading-none tracking-[-0.035em] md:text-[2.5rem]">{f.name}</h3>
+          <p className="mt-3 text-base font-medium leading-snug text-muted-foreground md:text-[17px]">{f.role}</p>
+        </div>
+      </div>
+      <p className="mt-6 text-xl font-semibold leading-snug tracking-tight">{f.lead}</p>
+      <p className="mt-3 text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground">{f.bio}</p>
     </Reveal>
     <Reveal>
-      <h3 className="text-[2.25rem] font-semibold leading-none tracking-[-0.035em] md:text-5xl">{f.name}</h3>
-      <p className="mt-3 text-[17px] font-semibold text-ember">{f.role}</p>
-      <p className="mt-7 text-2xl font-semibold leading-snug tracking-tight">{f.lead}</p>
-      <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{f.bio}</p>
-    </Reveal>
-    <Reveal>
-      <h4 className="text-[17px] font-semibold tracking-normal">Before and alongside CollabUp</h4>
+      <h4 className="text-[17px] font-semibold tracking-normal">Where {f.name.split(" ")[0]} has worked</h4>
       <ul className="mt-4">
         {f.history.map((h) => (
-          <li key={h.place} className="border-t border-ink/20 py-5">
-            <p className="text-xl font-semibold tracking-tight">{h.place}</p>
-            <p className="mt-1 text-[17px] leading-relaxed text-muted-foreground">{h.did}</p>
+          <li key={h.place} className="border-t border-ink/20 py-4">
+            <p className="text-lg font-semibold tracking-tight">{h.place}</p>
+            <p className="mt-1 text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground">
+              {h.did}
+            </p>
             {h.result && (
               <p className="mt-3 flex items-baseline gap-3">
-                <span className="text-4xl font-semibold tracking-[-0.04em] text-ember">{h.result.figure}</span>
-                <span className="text-[15px] leading-snug">{h.result.label}</span>
+                <span className="shrink-0 text-2xl font-semibold tracking-[-0.03em]">{h.result.figure}</span>
+                <span className="text-base leading-snug">{h.result.label}</span>
               </p>
             )}
           </li>
@@ -92,13 +105,15 @@ const Profile = ({ f }: { f: Founder }) => (
     <Reveal>
       <div className="h-full rounded-lg bg-white p-6 md:p-8">
         <h4 className="text-[17px] font-semibold tracking-normal">Ask {f.name.split(" ")[0]} about</h4>
-        <p className="mt-2 text-[17px] leading-relaxed text-muted-foreground">{f.ask}</p>
+        <p className="mt-2 text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground">
+          {f.ask}
+        </p>
         <a
           href={f.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${f.name} on LinkedIn`}
-          className="mt-5 inline-flex items-center gap-2 py-1 text-[15px] font-semibold underline decoration-ember decoration-2 underline-offset-[6px] transition-colors hover:text-ember"
+          className="mt-3 inline-flex min-h-11 items-center gap-2 text-base font-semibold underline decoration-ember decoration-2 underline-offset-[6px] transition-colors hover:text-ember-deep"
         >
           <Linkedin className="h-4 w-4" aria-hidden="true" />
           LinkedIn
@@ -109,22 +124,22 @@ const Profile = ({ f }: { f: Founder }) => (
 );
 
 const ProfilesSection = () => (
-  <section className="bg-mist py-24 md:py-36">
+  <section className="bg-mist py-12 md:py-28">
     <div className="container mx-auto px-6">
-      <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <h2 className="max-w-[12ch] text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] lg:col-span-7">
-          Who you will be working with
-        </h2>
-        <p className="max-w-md text-lg leading-relaxed text-muted-foreground lg:col-span-4 lg:col-start-9">
+      <Reveal className="grid gap-4 lg:grid-cols-12 lg:gap-8">
+        <h2 className="heading-display lg:col-span-6">Who you will be working with</h2>
+        <p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed lg:col-span-6">
           The results below come from our earlier roles, not from CollabUp clients.
         </p>
       </Reveal>
-      <div className="mt-14 grid gap-x-8 gap-y-24 md:mt-20 lg:grid-cols-2 lg:grid-rows-[repeat(4,auto)] lg:gap-x-16 lg:gap-y-10">
+      <div className="mt-9 grid gap-x-8 gap-y-14 md:mt-14 lg:grid-cols-2 lg:grid-rows-[repeat(3,auto)] lg:gap-x-16 lg:gap-y-10">
         {founders.map((f) => (
           <Profile key={f.name} f={f} />
         ))}
       </div>
-      <p className="mt-8 text-sm text-muted-foreground">Portraits taken at Global Fintech Fest 2026, which we attended.</p>
+      <p className="mt-8 text-sm text-muted-foreground">
+        Portraits taken at Global Fintech Fest 2026, which we attended.
+      </p>
     </div>
   </section>
 );

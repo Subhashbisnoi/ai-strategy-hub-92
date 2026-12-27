@@ -8,11 +8,11 @@ import AboutCTA from "@/components/about/AboutCTA";
 
 const About = () => (
   <MotionConfig reducedMotion="user">
-    <main>
+    <main id="main" tabIndex={-1} className="outline-none">
       <AboutHero />
-      <OriginSection />
       <ProfilesSection />
       <ExperienceSection />
+      <OriginSection />
       <WorkingWithUs />
       <AboutCTA />
     </main>

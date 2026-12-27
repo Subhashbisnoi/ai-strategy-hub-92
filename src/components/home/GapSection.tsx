@@ -1,12 +1,12 @@
-import Crop from "./Crop";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
-import lounge from "@/assets/site/lounge-working.webp";
 
 const gaps = [
   {
     stall: "No single owner",
     why: "AI falls between IT, data and the business, so nobody answers for the result.",
-    fix: "One accountable lead, from the first decision to the live system.",
+    fix: "We take the lead, from the first decision to the live system.",
   },
   {
     stall: "No spare capacity",
@@ -21,40 +21,43 @@ const gaps = [
 ];
 
 const GapSection = () => (
-  <section className="bg-background py-24 md:py-36">
+  <section className="bg-background py-12 md:py-28">
     <div className="container mx-auto px-6">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-        <Reveal className="lg:col-span-6">
-          <h2 className="max-w-[13ch] text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-            The pilot worked. Then nothing shipped.
-          </h2>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
-            Most leadership teams already know where AI could help. What they lack is someone to take it past the demo.
-            In our experience it stalls for one of three reasons.
-          </p>
-        </Reveal>
-        <Reveal className="lg:col-span-6 lg:col-start-7 lg:self-end" delay={0.1}>
-          <Crop
-            src={lounge}
-            alt="A man in a yellow polo shirt works on a laptop on a pale sofa in a bright lounge"
-            size={[1600, 1204]}
-            region={[230, 230, 1170, 780]}
-            className="rounded-md"
-          />
-        </Reveal>
-      </div>
+      <Reveal className="grid gap-4 lg:grid-cols-12 lg:gap-8">
+        <h2 className="heading-display lg:col-span-6">Why AI projects stop after the pilot</h2>
+        <p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed lg:col-span-6">
+          A demo can work well and still never reach the people it was built for. Three gaps are usually open before the
+          build begins, and we plan for each of them.
+        </p>
+      </Reveal>
 
-      <dl className="mt-16 md:mt-20">
+      <dl className="mt-7 md:mt-16">
         {gaps.map((g) => (
-          <Reveal key={g.stall}>
-            <div className="grid gap-x-8 gap-y-3 border-t border-ink/20 py-8 md:grid-cols-12 md:py-10">
-              <dt className="text-2xl font-semibold tracking-tight md:col-span-4 md:text-[1.75rem]">{g.stall}</dt>
-              <dd className="text-[17px] leading-relaxed text-muted-foreground md:col-span-4">{g.why}</dd>
-              <dd className="text-[17px] font-semibold leading-relaxed text-ember md:col-span-4">{g.fix}</dd>
-            </div>
-          </Reveal>
+          <div key={g.stall} className="grid gap-x-8 gap-y-1.5 border-t border-ink/20 py-5 md:grid-cols-12 md:py-8">
+            <dt className="text-xl font-semibold tracking-tight md:col-span-4 md:text-2xl">{g.stall}</dt>
+            <dd className="text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground md:col-span-4">
+              {g.why}
+            </dd>
+            <dd className="text-base font-medium leading-relaxed md:text-[17px] md:leading-relaxed md:col-span-4">
+              {g.fix}
+            </dd>
+          </div>
         ))}
       </dl>
+
+      <Link
+        to="/blog/will-this-ai-project-pay-back"
+        className="group mt-2 flex flex-col gap-x-8 gap-y-3 rounded-lg bg-mist p-5 transition-colors hover:bg-line md:flex-row md:items-center md:justify-between md:px-8"
+      >
+        <span className="max-w-3xl text-[17px] leading-snug md:text-lg md:leading-snug">
+          <span className="font-semibold">If you sign off the budget: </span>
+          read how to judge whether an AI project will pay back, with a worked example your finance team can copy.
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-2 font-semibold underline decoration-ember decoration-2 underline-offset-[6px]">
+          Read the method
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </span>
+      </Link>
     </div>
   </section>
 );

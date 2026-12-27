@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 import Reveal from "./Reveal";
 
 const faqs = [
@@ -8,11 +7,19 @@ const faqs = [
     a: "Subhash and Rishit lead every engagement themselves. Subhash runs engineering and Rishit runs strategy and operations. If a project needs more people, we tell you who they are and what they will do.",
   },
   {
-    q: "Do we need a technical team of our own?",
+    q: "Do you have client results to show us?",
+    a: "We have not published any yet. CollabUp is a young firm, and the results on this page come from the founders' earlier roles. We say so beside each number.",
+  },
+  {
+    q: "What if AI is the wrong answer?",
+    a: "We tell you on the first call. If a rule, a report or a process change would fix the problem, that is what we will suggest.",
+  },
+  {
+    q: "Do we need our own technical team?",
     a: "No. We can handle architecture, build, deployment and monitoring. If you have a team, we work inside it and hand over as we go.",
   },
   {
-    q: "Will this work with the systems we already have?",
+    q: "Will it work with our existing systems?",
     a: "Usually, yes. We connect to CRMs, ERPs, databases, APIs and older internal systems. We check access and data quality during Diagnose, so any blocker shows up before you commit to a build.",
   },
   {
@@ -20,8 +27,8 @@ const faqs = [
     a: "We agree hosting, access and retention with your security team before any build starts. Agents get only the permissions they need, and a person approves the actions you decide are sensitive.",
   },
   {
-    q: "What are GEO and AEO?",
-    a: "Generative engine optimisation and answer engine optimisation. Both mean improving how AI tools such as ChatGPT, Gemini, Perplexity and Google AI answers describe and cite your company. No one can guarantee a citation. We can measure where you stand and fix what holds you back.",
+    q: "Can you guarantee AI will cite us?",
+    a: "No one can. ChatGPT, Gemini, Perplexity and Google decide what they show. We can measure where you stand and fix what holds you back.",
   },
   {
     q: "What happens after launch?",
@@ -29,36 +36,26 @@ const faqs = [
   },
 ];
 
+/* Native details elements, so every answer is in the prerendered HTML and opens without JavaScript. */
 const FAQSection = () => (
-  <section className="bg-mist py-24 md:py-36">
-    <div className="container mx-auto grid gap-10 px-6 lg:grid-cols-12 lg:gap-8">
+  <section className="bg-background py-12 md:py-28">
+    <div className="container mx-auto grid gap-6 px-6 lg:grid-cols-12">
       <Reveal className="lg:col-span-4">
-        <h2 className="max-w-[10ch] text-[clamp(2.25rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
-          What leaders ask us first
-        </h2>
-        <p className="mt-6 max-w-xs text-lg leading-relaxed text-muted-foreground">
-          Something else on your mind?{" "}
-          <Link
-            to="/contact"
-            className="font-semibold text-ink underline decoration-ember decoration-2 underline-offset-4 hover:text-ember"
-          >
-            Ask us directly
-          </Link>
-          .
-        </p>
+        <h2 className="heading-display lg:max-w-[12ch]">Questions worth asking us</h2>
       </Reveal>
-      <Accordion type="single" collapsible defaultValue="faq-0" className="lg:col-span-8">
-        {faqs.map((f, i) => (
-          <AccordionItem key={f.q} value={`faq-${i}`} className="border-b-0 border-t border-ink/20">
-            <AccordionTrigger className="gap-6 py-6 text-left text-xl font-semibold tracking-tight hover:text-ember hover:no-underline md:text-2xl [&>svg]:h-5 [&>svg]:w-5">
+      <div className="lg:col-span-8">
+        {faqs.map((f) => (
+          <details key={f.q} className="group border-t border-ink/20 last:border-b">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-3.5 text-[17px] font-semibold leading-snug tracking-tight hover:text-ember-deep focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ember md:py-5 md:text-xl [&::-webkit-details-marker]:hidden">
               {f.q}
-            </AccordionTrigger>
-            <AccordionContent className="max-w-2xl pb-8 text-[17px] leading-relaxed text-muted-foreground">
+              <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="max-w-2xl pb-5 text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground">
               {f.a}
-            </AccordionContent>
-          </AccordionItem>
+            </p>
+          </details>
         ))}
-      </Accordion>
+      </div>
     </div>
   </section>
 );

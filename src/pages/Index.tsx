@@ -7,9 +7,8 @@ import ServicesSection from "@/components/home/ServicesSection";
 import MethodSection from "@/components/home/MethodSection";
 import TrackRecordSection from "@/components/home/TrackRecordSection";
 import FoundersSection from "@/components/home/FoundersSection";
-import FieldSection from "@/components/home/FieldSection";
 import FAQSection from "@/components/home/FAQSection";
-import CTASection from "@/components/home/CTASection";
+import FirstCallSection from "@/components/home/FirstCallSection";
 
 const Index = () => {
   const { hash, key } = useLocation();
@@ -24,22 +23,15 @@ const Index = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Pulls saturated blues toward warm grey. Used by .grade-warm in index.css. */}
-      <svg aria-hidden="true" width="0" height="0" className="absolute">
-        <filter id="mute-blue" colorInterpolationFilters="sRGB">
-          <feColorMatrix values="0.91 0.01 0.08 0 0  0.02 0.96 0.02 0 0  0.15 0.15 0.68 0 0  0 0 0 1 0" />
-        </filter>
-      </svg>
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <HeroSection />
         <GapSection />
         <ServicesSection />
-        <MethodSection />
         <TrackRecordSection />
+        <MethodSection />
         <FoundersSection />
-        <FieldSection />
         <FAQSection />
-        <CTASection />
+        <FirstCallSection />
       </main>
     </MotionConfig>
   );

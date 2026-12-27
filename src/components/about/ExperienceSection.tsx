@@ -25,43 +25,36 @@ const honours = [
 ];
 
 const ExperienceSection = () => (
-  <section className="bg-background py-24 md:py-36">
+  <section className="bg-background py-12 md:py-28">
     <div className="container mx-auto px-6">
       <Reveal>
-        <h2 className="max-w-[18ch] text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-          Three fields we already know from the inside
-        </h2>
+        <h2 className="heading-display">Three fields we know from the inside</h2>
       </Reveal>
-      <ul className="mt-14 md:mt-20">
+      <ul className="mt-8 grid gap-x-10 md:mt-12 lg:grid-cols-3">
         {fields.map((f) => (
-          <li key={f.name} className="border-t border-ink/20 py-9 md:py-12">
-            <Reveal className="grid gap-x-8 gap-y-4 lg:grid-cols-12">
-              <h3 className="max-w-[14ch] text-[clamp(1.9rem,3.2vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em] lg:col-span-5">
-                {f.name}
-              </h3>
-              <div className="lg:col-span-6 lg:col-start-7">
-                <p className="text-xl leading-relaxed">{f.knows}</p>
-                <p className="mt-3 text-[15px] font-semibold text-ember">{f.from}</p>
-              </div>
-            </Reveal>
+          <li key={f.name} className="border-t border-ink/20 py-6 md:py-8">
+            <h3 className="heading-quiet">{f.name}</h3>
+            <p className="mt-3 text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground">
+              {f.knows}
+            </p>
+            <p className="mt-3 text-base font-medium">{f.from}</p>
           </li>
         ))}
       </ul>
 
-      <Reveal className="mt-10 grid overflow-hidden rounded-lg bg-saffron lg:grid-cols-12">
-        <h2 className="p-7 text-3xl font-semibold leading-tight tracking-[-0.03em] md:p-10 lg:col-span-3">
-          Recognition
-        </h2>
-        <ul className="grid px-7 pb-4 md:grid-cols-3 md:gap-8 md:px-10 md:pb-10 lg:col-span-9 lg:pl-0 lg:pt-10">
+      <div className="mt-8 grid gap-4 rounded-lg bg-mist p-6 md:mt-12 md:p-8 lg:grid-cols-12 lg:gap-8">
+        <h2 className="heading-quiet lg:col-span-3">Competition results</h2>
+        <ul className="grid md:grid-cols-3 md:gap-8 lg:col-span-9">
           {honours.map((h) => (
-            <li key={h.title} className="border-t border-ink/30 py-5 md:pb-0">
-              <p className="text-2xl font-semibold tracking-tight">{h.result}</p>
-              <p className="mt-1 text-[17px] leading-snug">{h.title}</p>
-              <p className="mt-2 text-[15px]">{h.who}</p>
+            <li key={h.title} className="border-t border-ink/20 py-4 md:border-t-0 md:py-0">
+              <p className="text-lg font-semibold leading-snug tracking-tight">{h.title}</p>
+              <p className="mt-1 text-base text-muted-foreground">
+                {h.result}. {h.who}.
+              </p>
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
     </div>
   </section>
 );

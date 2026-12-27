@@ -66,6 +66,21 @@
   }
 }
 
+@layer components {
+  /* Two heading voices. "display" opens a section; "quiet" is for supporting sections. */
+  .heading-display {
+    @apply text-[clamp(2rem,3.7vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-balance;
+  }
+
+  .heading-quiet {
+    @apply text-[clamp(1.625rem,2.3vw,2.125rem)] font-medium leading-[1.15] tracking-[-0.025em] text-balance;
+  }
+
+  .button-primary {
+    @apply inline-flex h-14 items-center gap-3 rounded-md bg-ember px-7 text-[17px] font-semibold text-white transition-colors hover:bg-ember-deep focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-current;
+  }
+}
+
 @layer utilities {
   /* Names below are used by the interior pages; restyled to the current palette. */
   .text-gradient {
@@ -95,46 +110,5 @@
 
   .bg-stripe-blue {
     background: #2a0f26;
-  }
-
-  /* Left padding for full-bleed panels whose text lines up with .container. */
-  .pl-grid {
-    padding-left: max(1.5rem, calc((100vw - 1400px) / 2 + 1.5rem));
-  }
-
-  /* Photo grades. "warm" mutes blue glass with little effect on skin tones (filter defined
-     in Index.tsx); "duo" maps a photo to aubergine and blush so event backdrops
-     stop competing with the page. */
-  .grade-warm {
-    filter: url(#mute-blue);
-  }
-
-  .duo {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-
-  .duo > img {
-    filter: grayscale(1) brightness(0.88) contrast(1.22);
-  }
-
-  .duo::before,
-  .duo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  .duo::before {
-    background: #fcecee;
-    mix-blend-mode: multiply;
-  }
-
-  .duo::after {
-    background: #34122f;
-    mix-blend-mode: screen;
   }
 }

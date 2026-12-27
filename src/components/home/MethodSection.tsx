@@ -1,6 +1,5 @@
-import Crop from "./Crop";
 import Reveal from "./Reveal";
-import terrace from "@/assets/site/terrace-yellow.webp";
+import working from "@/assets/site/laptop-work.webp";
 
 const phases = [
   {
@@ -21,42 +20,35 @@ const phases = [
   {
     name: "Operate",
     what: "We watch quality, cost and usage, fix what drifts and train your people to run it.",
-    output: "A system that keeps working after launch",
+    output: "A documented system and a trained team",
   },
 ];
 
 const MethodSection = () => (
-  <section id="how-we-work" className="bg-ink py-24 text-white md:py-36">
-    <div className="container mx-auto grid gap-14 px-6 lg:grid-cols-12 lg:gap-8">
-      <div className="lg:col-span-5">
-        <div className="lg:sticky lg:top-28">
-          <Reveal>
-            <h2 className="max-w-[12ch] text-[clamp(2.5rem,4.6vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-              How an idea becomes a live system
-            </h2>
-            <Crop
-              src={terrace}
-              alt="A man in a yellow polo shirt stands at a terrace desk, looking out over an office campus"
-              size={[1204, 1600]}
-              region={[400, 590, 790, 790]}
-              className="grade-warm mt-12 rounded-md lg:max-w-[440px]"
-            />
-          </Reveal>
-        </div>
-      </div>
+  <section id="how-we-work" className="bg-background py-12 md:py-28">
+    <div className="container mx-auto grid gap-7 px-6 lg:grid-cols-12 lg:gap-8">
+      <Reveal className="lg:col-span-5">
+        <h2 className="heading-display lg:max-w-[14ch]">How an idea becomes a live system</h2>
+        <img
+          src={working}
+          alt="A man in glasses and a black T-shirt works on a laptop at a long white desk in an empty office"
+          width={1200}
+          height={823}
+          loading="lazy"
+          className="mt-8 hidden w-full rounded-lg md:block lg:mt-12 lg:max-w-[460px]"
+        />
+      </Reveal>
       <ol className="lg:col-span-7">
         {phases.map((p) => (
-          <li key={p.name} className="border-t border-white/20 py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-12">
-            <Reveal>
-              <h3 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{p.name}</h3>
-              <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
-                <p className="text-[17px] leading-relaxed text-ink-muted">{p.what}</p>
-                <p className="text-[17px] leading-relaxed">
-                  <span className="block text-ink-muted">You leave with</span>
-                  <span className="font-semibold text-saffron">{p.output}</span>
-                </p>
-              </div>
-            </Reveal>
+          <li key={p.name} className="border-t border-ink/20 py-5 md:py-8">
+            <h3 className="heading-quiet">{p.name}</h3>
+            <p className="mt-2 max-w-[60ch] md:mt-3 text-base leading-relaxed md:text-[17px] md:leading-relaxed text-muted-foreground">
+              {p.what}
+            </p>
+            <p className="mt-2 text-base md:mt-3 leading-relaxed md:text-[17px] md:leading-relaxed">
+              You leave with:{" "}
+              <span className="font-semibold">{p.output.charAt(0).toLowerCase() + p.output.slice(1)}</span>
+            </p>
           </li>
         ))}
       </ol>

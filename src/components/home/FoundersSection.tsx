@@ -1,78 +1,88 @@
-import { Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Linkedin } from "lucide-react";
 import Crop from "./Crop";
 import Reveal from "./Reveal";
-import expo from "@/assets/site/founders-expo.webp";
+import subhash from "@/assets/site/subhash-profile.webp";
+import rishit from "@/assets/site/rishit-profile.webp";
 
-const founders = [
+interface Founder {
+  name: string;
+  role: string;
+  photo: string;
+  region: [number, number, number, number];
+  bio: string;
+  linkedin: string;
+}
+
+const founders: Founder[] = [
   {
     name: "Subhash Bishnoi",
     role: "Co-founder, AI Engineering",
+    photo: subhash,
+    region: [165, 36, 310, 372],
     bio: "Subhash leads the build. He built AI supply chain systems at 1Buy.AI, automated enterprise document workflows at TNQ Tech and created CogniScale, a conversational AI platform for enterprises.",
-    bring: "production machine learning, retrieval, language models and conversational AI",
     linkedin: "https://linkedin.com/in/subhash-bishnoi-a068a42b1",
   },
   {
     name: "Rishit Rastogi",
     role: "Co-founder, AI Strategy and Operations",
+    photo: rishit,
+    region: [119, 36, 310, 372],
     bio: "Rishit leads strategy and operations. He worked in financial crime analytics at HSBC and built agentic AI systems at M2P Fintech.",
-    bring: "AI strategy, agent design, financial crime AI and graph data",
     linkedin: "https://linkedin.com/in/rishit-rastogi-1aa545208",
   },
 ];
 
-const Bio = ({ f }: { f: (typeof founders)[number] }) => (
-  <>
-    <h3 className="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-4xl">{f.name}</h3>
-    <p className="mt-2 text-[17px] font-semibold text-ember">{f.role}</p>
-    <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">{f.bio}</p>
-    <p className="mt-6 border-t border-ink/20 pt-5 text-[15px] leading-relaxed">
-      <span className="font-semibold">Brings </span>
-      {f.bring}.
-    </p>
-    <a
-      href={f.linkedin}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${f.name} on LinkedIn`}
-      className="mt-5 inline-flex items-center gap-2 py-1 text-[15px] font-semibold underline decoration-ember decoration-2 underline-offset-[6px] transition-colors hover:text-ember"
-    >
-      <Linkedin className="h-4 w-4" aria-hidden="true" />
-      LinkedIn
-    </a>
-  </>
-);
+const linkClass =
+  "inline-flex min-h-11 items-center gap-2 text-base font-semibold underline decoration-ember decoration-2 underline-offset-[6px] hover:text-ember-deep";
 
 const FoundersSection = () => (
-  <section id="founders" className="bg-mist py-24 md:py-36">
+  <section id="founders" className="bg-mist py-12 md:py-28">
     <div className="container mx-auto px-6">
-      <Reveal>
-        <h2 className="text-center text-[clamp(2.05rem,5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-          <span className="block">You hire the two of us. </span>
-          <span className="block">You get the two of us.</span>
-        </h2>
+      <Reveal className="grid gap-4 lg:grid-cols-12 lg:gap-8">
+        <h2 className="heading-display lg:col-span-6">Both founders lead every engagement</h2>
+        <p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed lg:col-span-6">
+          You will deal with Subhash and Rishit directly, on every service. India AI Pods is the one service where we
+          also hire a team for you, and the founders still lead it.
+        </p>
       </Reveal>
-      <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="md:col-span-2 lg:order-2 lg:col-span-6">
-          <figure>
-            <Crop
-              src={expo}
-              alt="Subhash Bishnoi, left, and Rishit Rastogi, right, in suits with a humanoid robot between them at a technology expo"
-              size={[963, 1280]}
-              region={[30, 200, 800, 600]}
-              className="duo rounded-lg"
-            />
-            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-              Subhash, left, and Rishit on the expo floor, with a robot for company
-            </figcaption>
-          </figure>
-        </Reveal>
-        <Reveal className="lg:order-1 lg:col-span-3" delay={0.08}>
-          <Bio f={founders[0]} />
-        </Reveal>
-        <Reveal className="lg:order-3 lg:col-span-3" delay={0.16}>
-          <Bio f={founders[1]} />
-        </Reveal>
-      </div>
+      <ul className="mt-7 grid gap-x-8 gap-y-5 md:mt-14 lg:grid-cols-2">
+        {founders.map((f) => (
+          <li key={f.name} className="border-t border-ink/20 pt-5 md:pt-6">
+            <div className="flex items-center gap-5 md:items-start md:gap-7">
+              <Crop
+                src={f.photo}
+                alt={`Portrait of ${f.name}`}
+                size={[640, 800]}
+                region={f.region}
+                className="w-20 shrink-0 rounded-md md:w-36"
+              />
+              <div>
+                <h3 className="heading-quiet">{f.name}</h3>
+                <p className="mt-1 text-base font-medium text-muted-foreground">{f.role}</p>
+                <div className="hidden md:block">
+                  <p className="mt-4 text-base leading-relaxed md:text-[17px] md:leading-relaxed">{f.bio}</p>
+                </div>
+              </div>
+            </div>
+            <p className="mt-3 text-base leading-relaxed md:hidden">{f.bio}</p>
+            <a
+              href={f.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${f.name} on LinkedIn`}
+              className={`${linkClass} mt-1 md:ml-[10.75rem]`}
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              LinkedIn
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Link to="/about" className={`${linkClass} group mt-3 md:mt-10`}>
+        More about us
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </Link>
     </div>
   </section>
 );
